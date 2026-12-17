@@ -33,7 +33,8 @@ check_cxx_source_compiles(
 )
 
 if(NOT BEMAN_CYCLE_HAS_CXX23)
-    message(FATAL_ERROR
+    message(
+        FATAL_ERROR
         "beman.cycle requires a compiler with C++23 support. "
         "Please configure with -DCMAKE_CXX_STANDARD=23."
     )
