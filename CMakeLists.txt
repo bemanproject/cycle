@@ -11,6 +11,35 @@ project(
     VERSION 0.1.0
 )
 
+include(CheckCXXSourceCompiles)
+
+check_cxx_source_compiles(
+    [[
+        constexpr int test() {
+            if consteval {
+                return 1;
+            } else {
+                return 0;
+            }
+        }
+
+        static_assert(test() == 1);
+
+        int main() {
+            return test();
+        }
+    ]]
+    BEMAN_CYCLE_HAS_CXX23
+)
+
+if(NOT BEMAN_CYCLE_HAS_CXX23)
+    message(
+        FATAL_ERROR
+        "beman.cycle requires a compiler with C++23 support. "
+        "Please configure with -DCMAKE_CXX_STANDARD=23."
+    )
+endif()
+
 # [CMAKE.SKIP_TESTS]
 option(
     BEMAN_CYCLE_BUILD_TESTS
@@ -30,7 +59,6 @@ include(infra/cmake/beman-install-library.cmake)
 
 add_library(beman.cycle INTERFACE)
 add_library(beman::cycle ALIAS beman.cycle)
-target_compile_features(beman.cycle INTERFACE cxx_std_23)
 
 target_sources(
     beman.cycle
